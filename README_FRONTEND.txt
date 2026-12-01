@@ -1,0 +1,1 @@
+MASTER J.A.R.V.I.S. AI ULTIMATE 2.0 — Frontend-Dateien für Cloudflare Pages oder statischen Worker. Lade alle Dateien dieses ZIP unverändert in das Website-Verzeichnis hoch. Das API-Backend (cloudflare-worker.js) wird separat als Cloudflare Worker deployed. Details: README.md im vollständigen ZIP.

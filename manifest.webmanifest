@@ -1,0 +1,10 @@
+{
+  "name": "J.A.R.V.I.S. Personal Intelligence",
+  "short_name": "J.A.R.V.I.S.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060a12",
+  "theme_color": "#070b14",
+  "lang": "de",
+  "description": "Persönliche KI-Kommandozentrale"
+}
