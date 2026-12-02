@@ -35,6 +35,13 @@ export default {
   const url=new URL(request.url),origin=request.headers.get("Origin")||"",headers=corsHeaders(origin,env),allowed=String(env.ALLOWED_ORIGIN||"*").trim();
   if(request.method==="OPTIONS")return (allowed==="*"||origin===allowed)?new Response(null,{status:204,headers}):new Response(null,{status:403});
   if(origin&&allowed!=="*"&&origin!==allowed)return json({error:"Diese Website ist für den API-Zugriff nicht freigegeben."},403,headers);
+   if(url.pathname==="/kalender"&&request.method==="POST"){
+   if(!authorized(request,env))return json({error:"Zugang verweigert."},401,headers);
+   let kb;try{kb=await request.json()}catch{return json({error:"Ungültiges JSON."},400,headers)}
+   const termine=kb.termine;
+   if(!termine)return json({error:"Keine Termine erhalten."},400,headers);
+   return json({ok:true,empfangen:termine},200,headers);
+  }
   if(url.pathname==="/health"&&request.method==="GET")return json({ok:true,version:VERSION,authRequired:true,providers:{openai:{configured:!!env.OPENAI_API_KEY,model:env.OPENAI_MODEL||DEFAULT_OPENAI_MODEL},gemini:{configured:!!env.GEMINI_API_KEY,model:env.GEMINI_MODEL||DEFAULT_GEMINI_MODEL},claude:{configured:!!env.ANTHROPIC_API_KEY,model:env.ANTHROPIC_MODEL||DEFAULT_ANTHROPIC_MODEL},elevenlabs:{configured:!!env.ELEVENLABS_API_KEY,voiceConfigured:!!env.ELEVENLABS_VOICE_ID}}},200,headers);
   if(url.pathname==="/speak"&&request.method==="POST"){
    if(!authorized(request,env))return json({error:"Zugang verweigert. Prüfe den JARVIS-Zugangscode."},401,headers);
