@@ -1,28 +1,30 @@
-# MASTER J.A.R.V.I.S. AI ULTIMATE 2.0 — Prüfbericht
+# MASTER J.A.R.V.I.S. AI 8.7.0 — Testbericht
 
-Prüfdatum: 01.12.2026
+## Ergebnis
+- **33 von 33 automatisierten Tests bestanden.**
+- JavaScript-Syntaxprüfung für Worker und Frontend bestanden.
+- ZIP-Archivintegrität nach Paketierung geprüft.
 
-## Lokal erfolgreich geprüft
-- `app.js`, `cloudflare-worker.js` und `sw.js` mit `node --check` auf JavaScript-Syntax geprüft.
-- `index.html` mit Python-HTMLParser eingelesen.
-- HTML-ID-Prüfung: keine doppelten IDs.
-- Worker-Modul lokal geladen und Health-/Auth-/CORS-Preflight-Routen geprüft.
-- Vollständiges ZIP und Frontend-ZIP nach Erstellung mit `ZipFile.testzip()` geprüft.
-- API-Integration im Quellcode: echte HTTP-Aufrufe zu OpenAI Responses API, Gemini `generateContent`, Anthropic Messages API und ElevenLabs Text-to-Speech.
-- Keine simulierten KI-Antworten oder fest eingebauten Provider-API-Schlüssel.
+## Browser Runtime
+- Authentifizierung wird vor Browserzugriff verlangt.
+- Fehlende Cloudflare Browser Run-Bindung liefert eine klare Setup-Antwort.
+- Localhost/private IP-Ziel wird vor Start abgewiesen.
+- Öffentliche URL wird an die Browser-Bindung übergeben und Session-/Target-IDs werden verarbeitet.
+- Textfeldvorbereitung verwendet eine kontrollierte Fill-Aktion; es wird kein Submit ausgeführt.
+- Browser-Skript wird über einen Mock der Cloudflare-Bindung geprüft; kein echter Cloudflare-Browser wurde in dieser Umgebung gestartet.
 
-## Nicht live geprüft
-- Keine Provider-API-Schlüssel des Nutzers lagen für Tests vor. Daher wurden keine echten kostenpflichtigen oder kostenlosen Modellaufrufe ausgelöst.
-- Kein Cloudflare-Worker wurde im Konto des Nutzers deployed.
-- Keine iPhone-/Safari-Liveprüfung durchgeführt.
-- ElevenLabs-API-Audio wurde nicht live erzeugt.
+## Vorhandene Brain-Prüfungen
+- Strukturierte Planerstellung und Validierung
+- Master-Freigabe bei Zahlungen und Veröffentlichungen
+- Planer-/Reviewer-Orchestrierung und Fehlerzustände
+- Authentifizierte Positivliste der lokalen Werkzeuge
+- Sicherer Rechner, Zeitzonenprüfung und Unicode-Textmetriken
+- Brave-Recherche mit Query-Limits, deutscher Ausrichtung und Quellenfilterung
 
-## Bedeutende Änderung gegenüber 1.5
-- Claude ist als dritter Anbieter hinzugefügt.
-- Automatik wählt genau einen konfigurierten Anbieter.
-- Vergleich ruft alle drei Anbieter auf.
-- Hybrid ruft alle drei Anbieter auf und nutzt einen zusätzlichen OpenAI-Aufruf zur Zusammenführung.
-- Der Health-Endpunkt zeigt Secret-Vorhandensein, behauptet aber ausdrücklich keinen erfolgreichen API-Aufruf.
-
-## Grenzen bleiben bestehen
-Social-Media-Login/Posting, Live-Banking/Überweisungen, Live-Websuche, vollständige PDF-Extraktion und native iOS-Steuerung sind weiterhin nicht implementiert. Die vorhandenen Module/Startlinks bleiben entsprechend gekennzeichnet.
+## Grenzen / nicht durchgeführt
+- Alle Provider-, Brave- und Browser-Aufrufe in Tests sind simuliert; keine Live-API-Anfrage wurde durchgeführt.
+- Kein Cloudflare-Deployment und kein iPhone-/Safari-Live-Test.
+- Die echte Browser Run-Bindung muss im Cloudflare-Worker verfügbar sein. Der lokale Testmodus stellt die echte Browser-Run-Integration nicht bereit; Cloudflare dokumentiert Remote-Ausführung für `script()`.
+- Kein Formular-Submit, Login, Passwortzugriff, Kauf, Buchung, Zahlung oder Veröffentlichung über die Browser-Runtime.
+- Die URL-Validierung blockiert offensichtliche private Ziele, kann aber keine vollständige SSRF-/DNS-Rebinding-Garantie liefern.
+- Browserinhalte sind untrusted; sie werden nicht unabhängig auf Wahrheit geprüft.
