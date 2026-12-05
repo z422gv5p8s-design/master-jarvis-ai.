@@ -1,0 +1,13 @@
+{
+  "name": "master-jarvis-ai-multi",
+  "version": "8.7.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check worker.js && node --check public/app.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
