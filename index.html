@@ -4,187 +4,167 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b14">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="J.A.R.V.I.S. – persönliches KI-Cockpit">
-  <link rel="manifest" href="manifest.webmanifest">
-  <title>MASTER J.A.R.V.I.S. AI</title>
-  <style>
-    :root{color-scheme:dark;--bg:#060a12;--panel:#0d1524;--panel2:#101d31;--line:#1d3552;--blue:#48a8ff;--cyan:#67e5ff;--red:#ff526d;--text:#eaf4ff;--muted:#91a7c0;--good:#62e6ad;--warn:#ffc66d}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18385c 0,#080e1a 44%,#050810 100%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-    button,input,textarea,select{font:inherit}button{cursor:pointer;color:var(--text);background:#14263d;border:1px solid #2a4d70;border-radius:12px;padding:10px 13px}button:hover{border-color:var(--cyan)}button.primary{background:linear-gradient(120deg,#1765a7,#16406f);border-color:#398bd0}button.danger{border-color:#793247;background:#321726}button:disabled{opacity:.45;cursor:not-allowed}
-    header{position:sticky;top:0;z-index:5;backdrop-filter:blur(16px);background:#070c16dd;border-bottom:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{font-weight:800;letter-spacing:.11em;font-size:13px}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.04em}
-    .status{font-size:11px;color:var(--good);border:1px solid #245e4b;padding:5px 8px;border-radius:99px;white-space:nowrap}
-    main{max-width:1120px;margin:auto;padding:18px 14px 42px}.hero{text-align:center;padding:18px 8px 24px}.eyebrow{font-size:11px;letter-spacing:.24em;color:var(--cyan);font-weight:700}.hero h1{font-size:clamp(23px,5vw,36px);margin:7px 0 3px;letter-spacing:.04em}.hero p{margin:0;color:var(--muted);font-size:13px}
-    .brain-wrap{height:245px;display:grid;place-items:center;position:relative;max-width:430px;margin:8px auto 0}.orbit{position:absolute;width:220px;height:220px;border:1px solid #2672ad66;border-radius:50%;box-shadow:0 0 42px #188bdf22,inset 0 0 32px #188bdf16;animation:spin 24s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:17px;border:1px dashed #52bfff55;border-radius:50%}.orbit:after{inset:39px;border-color:#ff526d55;animation:spin 15s linear infinite reverse}.brain{width:142px;height:142px;border-radius:48% 52% 44% 56%;position:relative;background:radial-gradient(circle at 35% 30%,#b5f2ff 0,#3999ed 13%,#123b76 48%,#071328 74%);box-shadow:0 0 20px #3ab8ff,0 0 65px #1675d777,inset -12px -15px 25px #020916;animation:pulse 3.2s ease-in-out infinite}.brain:before{content:"";position:absolute;inset:14px 18px;border-radius:48%;border:2px solid #a9eaff99;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);background:repeating-linear-gradient(90deg,transparent 0 12px,#9fe7ff55 13px 15px,transparent 16px 25px);opacity:.7}.brain:after{content:"";position:absolute;width:7px;height:110px;left:50%;top:16px;background:linear-gradient(transparent,#b7f4ff,#ff637d,transparent);filter:blur(5px);transform:translateX(-50%)}
-    .brain-label{position:absolute;bottom:2px;font-size:10px;letter-spacing:.2em;color:#9fcdf0}.brain-wrap.active .brain{animation:pulse .65s ease-in-out infinite}.brain-wrap.active .orbit{border-color:#ff526d99}
-    @keyframes pulse{50%{transform:scale(1.055);filter:brightness(1.25)}}@keyframes spin{to{transform:rotate(360deg)}}
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{grid-column:span 6;background:linear-gradient(145deg,#101d30ee,#091321ee);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 10px 35px #0003;min-width:0}.card.full{grid-column:1/-1}.card.third{grid-column:span 4}.card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}.ico{color:var(--cyan);font-size:18px}.muted{color:var(--muted);font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.row .grow{flex:1}
-    .nav{display:flex;gap:7px;overflow:auto;padding:0 0 13px;scrollbar-width:none}.nav button{white-space:nowrap;font-size:12px;padding:8px 11px}.nav button.active{background:#1b4770;border-color:var(--blue)}
-    .pane{display:none}.pane.active{display:block}.stat{padding:10px;background:#0a1422;border:1px solid #1c3049;border-radius:12px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
-    textarea,input,select{width:100%;background:#07101d;color:var(--text);border:1px solid #27415f;border-radius:11px;padding:11px;outline:none}textarea{min-height:88px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
-    .chatlog{height:230px;overflow:auto;background:#07101b;border:1px solid #1b3049;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}.msg{max-width:90%;padding:9px 11px;border-radius:12px;background:#13243a;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#16466b}.msg.jarvis{align-self:flex-start}.msg small{display:block;color:#9cb4cc;font-size:10px;margin-bottom:3px}
-    .list{display:grid;gap:8px}.item{background:#0a1422;border:1px solid #1b3049;padding:10px;border-radius:11px;font-size:12px}.item strong{display:block;margin-bottom:3px}.pill{font-size:10px;border:1px solid #31516e;color:#b8d7f4;border-radius:99px;padding:3px 7px}.good{color:var(--good)}.warning{color:var(--warn)}.dangertext{color:#ff8497}
-    .appicon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#142b45;font-weight:800;margin-right:8px}.approw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #1b3049}.approw:last-child{border:0}.appname{display:flex;align-items:center;font-weight:650;font-size:13px}.tiny{font-size:10px;color:var(--muted)}
-    .notice{border-left:3px solid var(--warn);padding:9px 11px;background:#241d12;border-radius:7px;font-size:12px;color:#ffe1ad}.notice.blue{border-color:var(--blue);background:#0c1e31;color:#c5e5ff}
-    footer{text-align:center;color:#7188a2;font-size:10px;padding:25px 10px 0}
-    @media(max-width:680px){.card,.card.third{grid-column:1/-1}.brain-wrap{height:220px}.brain{width:128px;height:128px}.orbit{width:198px;height:198px}main{padding-left:11px;padding-right:11px}}
-  /* J.A.R.V.I.S. 7.1 — holographic neural brain core */
-.brain-wrap{width:330px;height:245px;right:5%;top:7px;isolation:isolate;opacity:1;transform:none}
-.brain-core,.brain-grid,.brain-lines{display:none}
-.brain-halo{position:absolute;width:190px;height:170px;border-radius:50%;background:radial-gradient(ellipse,#39bfff28 0%,#1676d21c 42%,transparent 72%);filter:blur(8px);animation:haloBreath 3.5s ease-in-out infinite}
-.brain-visual{position:relative;z-index:2;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #2abaff66)}
-.brain-shell path{stroke-width:2.1;stroke-linejoin:round}
-.brain-left{fill:#0a4b83a8;stroke:url(#brainBlue)}.brain-right{fill:#641e46a8;stroke:url(#brainRed)}
-.brain-seam{fill:none;stroke:#d9faff99;stroke-width:1.6;stroke-dasharray:3 5}
-.brain-folds path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
-.blue-folds path{stroke:#70ddff;filter:drop-shadow(0 0 4px #25baff)}.red-folds path{stroke:#ff829b;filter:drop-shadow(0 0 4px #ff426f)}
-.brain-nodes circle{fill:#e3fcff;filter:drop-shadow(0 0 5px #4dd5ff);animation:nodeFlash 2.2s ease-in-out infinite alternate}
-.brain-nodes circle:nth-child(even){animation-delay:-1s;fill:#ffdce3;filter:drop-shadow(0 0 5px #ff5b83)}
-.brain-pulses path{fill:none;stroke:#baf7ff;stroke-width:2.5;stroke-dasharray:5 22;stroke-linecap:round;animation:signalFlow 2.8s linear infinite;filter:drop-shadow(0 0 5px #48cfff)}
-.brain-pulses path+path{stroke:#ff9bad;animation-delay:-1.4s;filter:drop-shadow(0 0 5px #ff4e7b)}
-.brain-energy path{fill:none;stroke:#57cfff;stroke-width:1;stroke-dasharray:2 13;opacity:.8;animation:signalFlow 4s linear infinite}
-.brain-energy path+path{stroke:#ff678b;animation-delay:-2s}
-.brain-caption{position:absolute;z-index:3;bottom:0;left:0;right:0;text-align:center;font:8px 'DM Mono',monospace;letter-spacing:.24em;color:#83c9ee;text-shadow:0 0 10px #36baff}
-.brain-caption i{font-style:normal;color:#62f5c1;text-shadow:0 0 9px #62f5c1}
-.brain-scan{z-index:4;width:210px;opacity:.7}
-.brain-wrap .brain-orbit{z-index:1;width:245px;height:110px;left:50%;top:48%;margin:-55px 0 0 -122px;border-color:#50c9ff55}
-.brain-wrap .orbit-two{width:280px;height:145px;margin:-72px 0 0 -140px;border-color:#ff658455}
-body.brain-listening .brain-visual{filter:drop-shadow(0 0 16px #ff456f) drop-shadow(0 0 22px #2cbcff);animation:brainListen .8s ease-in-out infinite alternate}
-body.brain-thinking .brain-pulses path{animation-duration:.7s;stroke-width:3.5}
-body.brain-thinking .brain-wrap{filter:brightness(1.3) saturate(1.25)!important}
-body.brain-speaking .brain-visual{animation:brainSpeak .52s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #3ecbff) drop-shadow(0 0 15px #ff5d83)}
-body.brain-speaking .brain-pulses path{animation-duration:.55s;stroke-width:3.4}
-body.brain-speaking .brain-caption i{color:#55dfff}
-@keyframes haloBreath{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.12);opacity:1}}
-@keyframes nodeFlash{from{opacity:.35}to{opacity:1}}
-@keyframes signalFlow{to{stroke-dashoffset:-108}}
-@keyframes brainListen{to{transform:scale(1.045) rotate(-1deg)}}
-@keyframes brainSpeak{to{transform:scale(1.055) translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.brain-wrap *,body.brain-listening .brain-visual,body.brain-speaking .brain-visual{animation-duration:8s!important}}
-
-/* 1.4 voice-reactive neural core */
-.brain-wrap{width:330px;height:245px;max-width:100%;margin:8px auto 0;position:relative;display:grid;place-items:center;isolation:isolate}
-.voice-ring{position:absolute;z-index:3;width:205px;height:205px;border:1px solid #65d8ff55;border-radius:50%;box-shadow:0 0 24px #36baff22,inset 0 0 22px #36baff16;opacity:0;transform:scale(.88);transition:opacity .25s,transform .25s;pointer-events:none}
-.voice-ring i{position:absolute;left:50%;top:50%;width:2px;height:12px;border-radius:3px;background:linear-gradient(#8cecff,#ff6d8d);transform-origin:50% 0;box-shadow:0 0 7px #55cfff}
-.voice-ring i:nth-child(1){transform:rotate(0deg) translateY(-91px)}.voice-ring i:nth-child(2){transform:rotate(72deg) translateY(-91px)}.voice-ring i:nth-child(3){transform:rotate(144deg) translateY(-91px)}.voice-ring i:nth-child(4){transform:rotate(216deg) translateY(-91px)}.voice-ring i:nth-child(5){transform:rotate(288deg) translateY(-91px)}
-body.brain-listening .brain-wrap .brain-visual{filter:drop-shadow(0 0 18px #ff456f) drop-shadow(0 0 22px #2cbcff);animation:brainListen .8s ease-in-out infinite alternate}
-body.brain-thinking .brain-pulses path{animation-duration:.7s;stroke-width:3.5}body.brain-thinking .brain-wrap{filter:brightness(1.3) saturate(1.25)}
-body.brain-speaking .voice-ring{opacity:1;transform:scale(1);animation:voiceRingPulse .75s ease-in-out infinite alternate}
-body.brain-speaking .brain-visual{animation:brainSpeak .52s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #3ecbff) drop-shadow(0 0 15px #ff5d83)}
-body.brain-speaking .brain-pulses path{animation-duration:.55s;stroke-width:3.4}
-@keyframes voiceRingPulse{to{transform:scale(1.1);box-shadow:0 0 38px #36baff55,inset 0 0 30px #36baff25}}
-@media(max-width:680px){.brain-wrap{width:285px;height:220px;transform:scale(.92);margin:0 auto}.brain-visual{max-width:100%}.voice-ring{width:180px;height:180px}.voice-ring i:nth-child(n){transform-origin:50% 0}}
-@media(prefers-reduced-motion:reduce){.brain-wrap *,body.brain-listening .brain-visual,body.brain-speaking .brain-visual{animation-duration:8s!important}}
-
-
-/* ULTIMATE 1.5 visual system: separate neural brain and red voice reactor */
-.hero{padding-top:12px}.hero h1{letter-spacing:.08em;text-shadow:0 0 24px #48a8ff55}
-.brain-wrap{width:min(440px,100%);height:300px;margin:2px auto 0}
-.brain-visual{width:100%;height:100%;max-width:440px}
-.voice-reactor{width:100%;height:190px;position:relative;display:grid;place-items:center;margin:-4px auto 10px;isolation:isolate}
-.reactor-sphere{width:112px;height:112px;border-radius:50%;position:relative;z-index:2;background:radial-gradient(circle at 34% 28%,#fff0f3 0%,#ffb3c2 5%,#ff4264 20%,#b70c36 48%,#260719 74%,#050812 100%);box-shadow:0 0 18px #ff335f,0 0 48px #ff174d99, inset -12px -16px 25px #09020a;animation:reactorIdle 3s ease-in-out infinite}
-.reactor-sphere:before{content:"";position:absolute;inset:12px;border:1px solid #ffdce566;border-radius:50%;box-shadow:inset 0 0 18px #ff789766}
-.reactor-sphere span{position:absolute;inset:35%;border-radius:50%;background:#fff;box-shadow:0 0 16px 8px #ffced8,0 0 42px 18px #ff315d}
-.reactor-orbit{position:absolute;width:168px;height:168px;border:1px solid #ff456977;border-radius:50%;box-shadow:0 0 20px #ff285533,inset 0 0 20px #ff285522;animation:reactorSpin 13s linear infinite}
-.reactor-orbit:after{content:"";position:absolute;inset:13px;border:1px dashed #69d9ff88;border-radius:50%}
-.reactor-orbit-b{width:205px;height:95px;border-color:#5acfff88;transform:rotate(-18deg);animation:reactorSpin 17s linear infinite reverse}
-.reactor-caption{position:absolute;bottom:0;font:10px ui-monospace,monospace;letter-spacing:.2em;color:#ff829b;text-shadow:0 0 12px #ff315d}
-body.brain-speaking .reactor-sphere{animation:reactorSpeak .32s ease-in-out infinite alternate;box-shadow:0 0 28px #ff335f,0 0 70px #ff174dcc,inset -12px -16px 25px #09020a}
-body.brain-speaking .reactor-orbit{animation-duration:2.5s;border-color:#ff5c7e}
-body.brain-listening .reactor-sphere{animation:reactorListen .7s ease-in-out infinite alternate}
-body.brain-thinking .reactor-sphere{filter:hue-rotate(15deg);animation:reactorIdle 1.2s ease-in-out infinite}
-@keyframes reactorIdle{50%{transform:scale(1.035);filter:brightness(1.12)}}
-@keyframes reactorSpeak{to{transform:scale(1.16);filter:brightness(1.35)}}
-@keyframes reactorListen{to{transform:scale(1.08);filter:brightness(1.2)}}
-@keyframes reactorSpin{to{rotate:360deg}}
-@media(max-width:680px){.brain-wrap{width:310px;height:245px}.voice-reactor{height:170px}.reactor-sphere{width:96px;height:96px}.reactor-orbit{width:145px;height:145px}.reactor-orbit-b{width:178px;height:82px}}
-
-  
-/* Approved user-selected cockpit artwork: preserve its original brain + red voice reactor composition. */
-.approved-core-wrap{width:min(590px,100%);height:clamp(470px,74vw,650px);margin:0 auto 8px;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 42%,#0a1c35 0%,#050a13 68%,#03060c 100%);}
-.approved-core-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 0 16px #2c9eff33);animation:approvedCoreBreath 6s ease-in-out infinite;}
-.approved-core-status{position:absolute;bottom:9px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;letter-spacing:.22em;color:#9edfff;text-shadow:0 0 12px #38aaff;background:linear-gradient(90deg,transparent,#050a13cc,transparent);padding:5px;pointer-events:none;}
-body.brain-listening .approved-core-image{filter:drop-shadow(0 0 22px #238eff88) drop-shadow(0 0 14px #ff456f66);animation:approvedCoreListen 1.15s ease-in-out infinite alternate;}
-body.brain-thinking .approved-core-image{filter:brightness(1.13) saturate(1.16) drop-shadow(0 0 20px #369dff77);}
-body.brain-speaking .approved-core-image{filter:brightness(1.18) saturate(1.22) drop-shadow(0 0 25px #ff315f99);animation:approvedCoreSpeak .48s ease-in-out infinite alternate;}
-@keyframes approvedCoreBreath{0%,100%{transform:scale(.985);opacity:.94}50%{transform:scale(1.01);opacity:1}}
-@keyframes approvedCoreListen{to{transform:scale(1.018);filter:brightness(1.2) drop-shadow(0 0 25px #36aaffaa)}}
-@keyframes approvedCoreSpeak{to{transform:scale(1.025);filter:brightness(1.28) drop-shadow(0 0 32px #ff315fcc)}}
-@media(max-width:680px){.approved-core-wrap{width:100%;height:min(122vw,570px);min-height:410px;border-radius:14px}.approved-core-image{width:100%;height:100%;object-fit:contain}}
-@media(prefers-reduced-motion:reduce){.approved-core-image,body.brain-listening .approved-core-image,body.brain-speaking .approved-core-image{animation:none!important}}
-
-  </style>
+  <meta name="description" content="MASTER J.A.R.V.I.S. AI – persönlicher KI-Assistent.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>MASTER J.A.R.V.I.S. AI · Multi-AI</title>
 </head>
 <body>
-<header><div class="brand">J.A.R.V.I.S.<small>PERSONAL INTELLIGENCE COMMAND CENTER</small></div><div class="status" id="systemStatus">● LOKALES SYSTEM</div></header>
-<main>
-  <section class="hero">
-    <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
-    <h1 id="greeting">Guten Tag, MASTER.</h1>
-    <p>Deine persönliche Kommandozentrale · KI · Werkzeuge · Kontrolle</p>
-        <div class="approved-core-wrap" id="brainWrap" role="img" aria-label="Das bestätigte holografische J.A.R.V.I.S.-Gehirn mit blauen und roten Energieströmen und separater roter Sprachkugel">
-          <img class="approved-core-image" src="approved-neural-core.png" alt="Holografisches 3D-Gehirn mit blauen und roten Energieströmen und roter Sprachkugel">
-          <div class="approved-core-status" id="brainLabel">NEURAL CORE · BEREIT</div>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Startseite">
+        <span class="brand-mark">J</span><span><b>J.A.R.V.I.S.</b><small>PERSONAL INTELLIGENCE · 8.7</small></span>
+      </button>
+      <div class="top-actions">
+        <span class="status-pill"><i></i><span id="connectionLabel">BEREIT</span></span>
+        <button class="icon-btn" id="settingsBtn" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero panel">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> SYSTEM ONLINE · 8.7</div>
+          <h1>Guten Tag, <span id="greetingName">Master</span>.</h1>
+          <p id="heroSubtitle">Womit kann ich Sie heute unterstützen?</p>
         </div>
-  </section>
-  <nav class="nav" aria-label="Hauptnavigation">
-    <button class="active" data-pane="cockpit">⌂ Cockpit</button><button data-pane="company">▤ Firma</button><button data-pane="chat">◉ Chat</button><button data-pane="brain">✧ Gehirn</button><button data-pane="hands">✋ Hände</button><button data-pane="finance">€ Finanzen</button><button data-pane="documents">▧ Dokumente</button><button data-pane="research">⌕ Recherche</button><button data-pane="planning">◷ Planung</button><button data-pane="security">⬡ Sicherheit</button><button data-pane="settings">⚙ Einstellungen</button>
-  </nav>
+        <div class="brain-wrap" id="brainCore" role="img" aria-label="Animiertes holografisches JARVIS-KI-Gehirn">
+          <div class="brain-orbit orbit-one"></div><div class="brain-orbit orbit-two"></div>
+          <div class="brain-halo"></div>
+          <svg class="brain-visual" viewBox="0 0 320 250" aria-hidden="true">
+            <defs>
+              <linearGradient id="brainBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7fbff"/><stop offset=".38" stop-color="#45caff"/><stop offset="1" stop-color="#1265c5"/></linearGradient>
+              <linearGradient id="brainRed" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd4dc"/><stop offset=".42" stop-color="#ff557c"/><stop offset="1" stop-color="#a92355"/></linearGradient>
+              <filter id="brainGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <clipPath id="brainClip"><path d="M160 35 C143 15 119 22 111 42 C84 30 62 49 67 73 C39 78 35 108 52 124 C35 147 50 174 72 177 C73 204 99 218 120 201 C134 220 151 215 160 204 C169 215 186 220 200 201 C221 218 247 204 248 177 C270 174 285 147 268 124 C285 108 281 78 253 73 C258 49 236 30 209 42 C201 22 177 15 160 35Z"/></clipPath>
+            </defs>
+            <g class="brain-shell" filter="url(#brainGlow)">
+              <path class="brain-left" d="M160 35 C143 15 119 22 111 42 C84 30 62 49 67 73 C39 78 35 108 52 124 C35 147 50 174 72 177 C73 204 99 218 120 201 C134 220 151 215 160 204Z"/>
+              <path class="brain-right" d="M160 35 C177 15 201 22 209 42 C236 30 258 49 253 73 C281 78 285 108 268 124 C285 147 270 174 248 177 C247 204 221 218 200 201 C186 220 169 215 160 204Z"/>
+              <path class="brain-seam" d="M160 35 C151 75 169 105 158 137 C151 164 169 183 160 204"/>
+              <g class="brain-folds blue-folds"><path d="M111 42 Q92 57 112 78 Q132 91 103 110 Q78 123 99 143 Q120 158 91 179 M67 73 Q94 80 91 101 M52 124 Q76 119 83 139 M72 177 Q97 169 111 190 M126 57 Q145 70 127 91 Q112 106 139 122 Q151 132 134 151 Q119 169 144 190"/></g>
+              <g class="brain-folds red-folds"><path d="M209 42 Q228 57 208 78 Q188 91 217 110 Q242 123 221 143 Q200 158 229 179 M253 73 Q226 80 229 101 M268 124 Q244 119 237 139 M248 177 Q223 169 209 190 M194 57 Q175 70 193 91 Q208 106 181 122 Q169 132 186 151 Q201 169 176 190"/></g>
+              <g class="brain-nodes"><circle cx="111" cy="78" r="3"/><circle cx="91" cy="139" r="3"/><circle cx="127" cy="91" r="2.5"/><circle cx="144" cy="190" r="3"/><circle cx="208" cy="78" r="3"/><circle cx="229" cy="139" r="3"/><circle cx="193" cy="91" r="2.5"/><circle cx="176" cy="190" r="3"/></g>
+              <g class="brain-pulses"><path d="M60 92 Q104 65 139 112 T160 142"/><path d="M260 92 Q216 65 181 112 T160 142"/></g>
+            </g>
+            <g class="brain-energy"><path d="M20 130 Q70 30 125 100 T300 120"/><path d="M25 165 Q90 220 145 145 T295 75"/></g>
+          </svg>
+          <div class="brain-scan"></div><span class="brain-caption">NEURAL CORE <i>●</i> ACTIVE</span>
+        </div>
+        <div class="hero-foot"><span id="brainState">SYSTEMBEREITSCHAFT</span><span>● BRAIN-STATUS WIRD GEPRÜFT</span></div>
+      </section>
 
-  <section class="pane active" id="pane-cockpit">
-    <div class="grid">
-      <article class="card third"><div class="stat"><b id="memoryCount">0</b><span>Lokale Erinnerungen</span></div></article>
-      <article class="card third"><div class="stat"><b id="taskCount">0</b><span>Aufgaben im Protokoll</span></div></article>
-      <article class="card third"><div class="stat"><b id="toolCount">4</b><span>Lokale Werkzeuge</span></div></article>
-      <article class="card full"><h2><span class="ico">◈</span> Systemübersicht</h2><div class="list" id="moduleStatus"></div></article>
-      <article class="card full"><h2><span class="ico">⌁</span> Schnellzugriff</h2><div class="row"><button class="primary" data-go="chat">Mit J.A.R.V.I.S. sprechen</button><button data-go="hands">Datei-Werkzeuge</button><button data-go="security">Berechtigungen</button></div><p class="muted">Die Basis läuft lokal im Browser. Internetfunktionen und Plattform-Aktionen benötigen jeweils passende externe Schnittstellen und Freigaben.</p></article>
+      <section class="quick-grid" aria-label="Schnellzugriff">
+        <button class="quick-card" data-prompt="Hilf mir, meinen heutigen Tag zu planen."><span class="quick-icon">◷</span><b>Tagesplanung</b><small>Aufgaben strukturieren</small></button>
+        <button class="quick-card" data-prompt="Erstelle eine professionelle Social-Media-Content-Strategie für mich."><span class="quick-icon">◈</span><b>Social Media</b><small>Ideen & Strategie</small></button>
+        <button class="quick-card" data-prompt="Analysiere diese Information und gib mir eine klare Empfehlung."><span class="quick-icon">⌁</span><b>Analyse</b><small>Denken & recherchieren</small></button>
+        <button class="quick-card" data-prompt="Hilf mir, ein neues Projekt zu planen."><span class="quick-icon">▣</span><b>Projekte</b><small>Planen & organisieren</small></button>
+      </section>
+
+      <section class="brain-command panel" aria-labelledby="brainCommandTitle">
+        <div class="section-heading"><div><div class="eyebrow">ZENTRALE INTELLIGENZ</div><h2 id="brainCommandTitle">Gehirn-Kommandozentrale</h2></div><span class="brain-live-pill"><i></i> AGENTEN-KERN AKTIV</span></div>
+        <p class="muted brain-intro">Beschreibe dein Ziel. J.A.R.V.I.S. analysiert es, erstellt einen Schrittplan, markiert Risiken und zeigt benötigte Fähigkeiten sowie offene Fragen.</p>
+        <form id="brainPlanForm" class="brain-plan-form">
+          <textarea id="brainTaskInput" rows="3" maxlength="8000" placeholder="Was soll J.A.R.V.I.S. für dich durchdenken und planen?" aria-label="Aufgabe für die Gehirn-Kommandozentrale" required></textarea>
+          <div class="brain-plan-actions"><span class="micro-note">Planer → Qualitätsprüfer → Sicherheitswächter · keine externe Aktion wird ausgeführt.</span><button class="primary-btn" id="brainPlanBtn" type="submit">🧠 Aufgabe analysieren & planen</button></div>
+        </form>
+        <div id="brainPlanResult" class="brain-plan-result" aria-live="polite"><div class="brain-empty"><b>NEURAL CORE BEREIT</b><span>Dein nächster Auftrag wird hier in einen nachvollziehbaren Plan zerlegt.</span></div></div>
+        <section class="brain-research" aria-labelledby="brainResearchTitle">
+          <div class="eyebrow">QUELLENBASIERTE INTERNET-RECHERCHE</div><h3 id="brainResearchTitle">Internet-Recherche</h3>
+          <p class="muted">Sucht deutschsprachige Web-Ergebnisse und übergibt ausgewählte Fundstellen als gekennzeichnete, ungeprüfte Quellenhinweise an den Planer. Webseiten werden nicht automatisch geöffnet.</p>
+          <form id="brainResearchForm" class="brain-research-form">
+            <label class="field-label" for="brainResearchQuery">Suchauftrag</label>
+            <textarea id="brainResearchQuery" rows="2" maxlength="600" placeholder="Was soll J.A.R.V.I.S. im Internet recherchieren?" required></textarea>
+            <button class="primary-btn" id="brainResearchBtn" type="submit">🔎 Im Internet recherchieren</button>
+          </form>
+          <div id="brainResearchStatus" class="brain-research-status" aria-live="polite">Optional · benötigt BRAVE_SEARCH_API_KEY als Cloudflare-Secret</div>
+          <div id="brainResearchResults" class="brain-research-results" aria-live="polite"></div>
+          <button class="subtle-btn" id="useResearchInPlanBtn" type="button" disabled>Quellen in die nächste Brain-Planung übernehmen</button>
+        </section>
+        <section class="brain-browser" aria-labelledby="brainBrowserTitle">
+          <div class="eyebrow">ECHTE BROWSER-LAUFZEIT · CLOUDFLARE BROWSER RUN</div><h3 id="brainBrowserTitle">Browser Intelligence</h3>
+          <p class="muted">Öffnet öffentliche Webseiten in einer echten isolierten Browser-Sitzung, liest Inhalte und Links, kann sichere Links öffnen und Textfelder vorbereiten. Formulare werden niemals abgesendet; Passwort-, Zahlungs- und versteckte Felder sind gesperrt.</p>
+          <form id="brainBrowserForm" class="brain-browser-form">
+            <label class="field-label" for="brainBrowserUrl">Öffentliche Webseite</label>
+            <input id="brainBrowserUrl" type="url" maxlength="2048" placeholder="https://example.com" required>
+            <button class="primary-btn" id="brainBrowserOpenBtn" type="submit">Browser öffnen</button>
+          </form>
+          <div class="brain-browser-actions">
+            <button class="subtle-btn" id="brainBrowserInspectBtn" type="button" disabled>Seite erneut lesen</button>
+            <button class="subtle-btn" id="brainBrowserCloseBtn" type="button" disabled>Sitzung schließen</button>
+          </div>
+          <div class="brain-browser-interact">
+            <label class="field-label" for="brainBrowserSelector">CSS-Selektor (z. B. a.more oder #search)</label>
+            <input id="brainBrowserSelector" maxlength="240" placeholder="a.more oder input[name=q]">
+            <label class="field-label" for="brainBrowserValue">Text zum Eintragen</label>
+            <input id="brainBrowserValue" maxlength="2000" placeholder="Textfeld vorbereiten …">
+            <div class="brain-browser-actions"><button class="subtle-btn" id="brainBrowserLinkBtn" type="button" disabled>Link öffnen</button><button class="subtle-btn" id="brainBrowserFillBtn" type="button" disabled>Textfeld ausfüllen</button></div>
+          </div>
+          <div id="brainBrowserStatus" class="brain-browser-status" aria-live="polite">Browser Run-Bindung erforderlich · keine Sitzung geöffnet</div>
+          <div id="brainBrowserResult" class="brain-browser-result" aria-live="polite"><span>Browser wartet auf Verbindung.</span></div>
+        </section>
+        <section class="brain-tools" aria-labelledby="brainToolsTitle">
+          <div class="eyebrow">KONTROLLIERTE WERKZEUG-LAUFZEIT</div><h3 id="brainToolsTitle">Sichere Werkzeuge</h3>
+          <p class="muted">Diese integrierten Werkzeuge werden serverseitig über eine feste Positivliste ausgeführt. Kein Shell-Zugriff, keine beliebigen URLs und keine externen Aktionen.</p>
+          <form id="brainToolForm" class="brain-tool-form">
+            <label class="field-label">Werkzeug<select id="brainToolSelect"><option value="calculator">Rechner</option><option value="time_now">Uhrzeit & Datum</option><option value="text_metrics">Textanalyse</option></select></label>
+            <label class="field-label" id="brainToolInputLabel">Mathematischer Ausdruck<textarea id="brainToolInput" rows="2" maxlength="5000" placeholder="(125 + 75) * 1.19" required></textarea></label>
+            <button class="primary-btn" id="brainToolRunBtn" type="submit">Werkzeug ausführen</button>
+          </form>
+          <div id="brainToolResult" class="brain-tool-result" aria-live="polite"><span>Bereit · Nur freigegebene, deterministische Werkzeuge</span></div>
+        </section>
+      </section>
+
+      <section class="workspace">
+        <div class="chat-panel panel">
+          <div class="section-heading"><div><div class="eyebrow">DIALOG</div><h2>Assistent</h2></div><button class="text-btn" id="clearChatBtn">Chat leeren</button></div>
+          <div class="chat-toolbar">
+            <label class="select-wrap"><span>KI-MODELL</span><select id="providerSelect"><option value="auto">Automatisch (J.A.R.V.I.S.)</option><option value="openai">ChatGPT / OpenAI</option><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option><option value="hybrid">Hybrid (mehrere Modelle)</option><option value="compare">Modelle vergleichen</option></select></label>
+            <label class="select-wrap"><span>STIL</span><select id="styleSelect"><option value="hybrid">Hybrid</option><option value="classic">Original JARVIS</option><option value="personal">Persönlich</option></select></label>
+            <label class="select-wrap"><span>ANSPRACHE</span><select id="addressSelect"><option value="Master">Master</option><option value="Cevik">Cevik</option></select></label>
+            <button class="mini-btn" id="voiceToggle" title="Sprachausgabe ein/aus">🔊 Stimme an</button>
+          </div>
+          <div class="messages" id="messages" aria-live="polite">
+            <article class="message assistant"><div class="avatar">J</div><div class="bubble"><b>J.A.R.V.I.S.</b><p>System bereit. Ich bin Ihr persönlicher Assistent. Wie kann ich Ihnen helfen?</p><time>JETZT</time></div></article>
+          </div>
+          <div class="attachment-row" id="attachmentRow" hidden></div>
+          <form class="composer" id="chatForm">
+            <label class="attach-btn" title="Datei oder Bild hinzufügen">＋<input type="file" id="fileInput" accept="image/*,.pdf,.txt,.md,.csv,.json" hidden></label>
+            <textarea id="messageInput" rows="1" placeholder="Nachricht an J.A.R.V.I.S. …" aria-label="Nachricht"></textarea>
+            <button type="button" class="mic-btn" id="micBtn" title="Spracheingabe">🎙</button>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Senden">➤</button>
+          </form>
+          <div class="composer-note">KI-Antworten können Fehler enthalten. Wichtige Informationen bitte prüfen.</div>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel side-panel"><div class="section-heading"><div><div class="eyebrow">PERSÖNLICHER KONTEXT</div><h2>Gedächtnis</h2></div><span class="small-count" id="memoryCount">0</span></div><p class="muted">Informationen, die J.A.R.V.I.S. für zukünftige Gespräche berücksichtigen soll.</p><div id="memoryList" class="memory-list"><div class="empty-state">Noch keine Einträge gespeichert.</div></div><form id="memoryForm" class="inline-form"><input id="memoryInput" maxlength="400" placeholder="Information speichern …" aria-label="Gedächtniseintrag"><button>+</button></form><button class="subtle-btn full" id="manageMemoryBtn">Gedächtnis verwalten</button></section>
+          <section class="panel side-panel"><div class="section-heading"><div><div class="eyebrow">ORGANISATION</div><h2>Aufgaben</h2></div><span class="small-count" id="taskCount">0</span></div><form id="taskForm" class="inline-form"><input id="taskInput" maxlength="180" placeholder="Neue Aufgabe …" aria-label="Neue Aufgabe"><button>+</button></form><div id="taskList" class="task-list"><div class="empty-state">Keine offenen Aufgaben.</div></div><button class="subtle-btn full" id="exportCalendarBtn">Termin-Erinnerung als .ics exportieren</button></section>
+          <section class="panel side-panel integrations"><div class="eyebrow">INTEGRATIONEN</div><h2>Verbindungen</h2><div class="integration-row"><span class="integration-icon">◉</span><span><b>WhatsApp Business</b><small id="waStatus">Noch nicht eingerichtet</small></span><span class="state-dot"></span></div><div class="integration-row"><span class="integration-icon">◎</span><span><b>Instagram / TikTok</b><small>Content-Assistenz verfügbar</small></span><span class="state-dot"></span></div><div class="integration-row"><span class="integration-icon">▦</span><span><b>iPhone Kalender</b><small>ICS-Export verfügbar</small></span><span class="state-dot"></span></div><div class="divider"></div><h3>WhatsApp Business – Freigabeversand</h3><form id="waForm" class="wa-form"><input id="waTo" inputmode="tel" placeholder="Empfänger: 49…" aria-label="WhatsApp Empfänger"><textarea id="waText" rows="3" maxlength="4000" placeholder="Nachricht vorbereiten …" aria-label="WhatsApp Nachricht"></textarea><button class="primary-btn full" type="submit">Nachricht prüfen & freigeben</button></form><button class="subtle-btn full" id="waInboxBtn">Eingegangene Business-Nachrichten laden</button><div id="waInbox" class="task-list"><div class="empty-state">Noch keine Nachrichten geladen.</div></div><p class="micro-note">Nur für eine offiziell eingerichtete WhatsApp-Business-Nummer. Versand erfordert deine zusätzliche Bestätigung. Private persönliche WhatsApp-Chats sind hierüber nicht zugänglich.</p><p class="micro-note">Direkte Kontozugriffe benötigen zusätzliche offizielle Freigaben und Einrichtung.</p></section>
+        </aside>
+      </section>
+    </main>
+    <footer><span>MASTER J.A.R.V.I.S. AI 8.7</span><span>BRAIN TOOL RUNTIME · BROWSER RUN · WEB-RECHERCHE · AGENTEN-ORCHESTRIERUNG · FREIGABE VOR WICHTIGEN AKTIONEN</span></footer>
+  </div>
+
+  <dialog id="settingsDialog" class="modal">
+    <form method="dialog" class="modal-head"><div><div class="eyebrow">KONFIGURATION</div><h2>Systemeinstellungen</h2></div><button class="icon-btn" aria-label="Schließen">×</button></form>
+    <div class="modal-body">
+      <label class="field-label">Zugangscode <input id="accessCodeInput" type="password" autocomplete="off" placeholder="Cloudflare APP_ACCESS_CODE"></label>
+      <p class="micro-note">Der Zugangscode wird in dieser Browser-Sitzung gespeichert. Die API-Schlüssel für OpenAI und Gemini bleiben ausschließlich im Cloudflare-Backend. Wähle das KI-Modell im Chat aus.</p>
+      <label class="field-label">Dein Name / Begrüßung <input id="displayNameInput" maxlength="40" value="Master"></label>
+      <label class="field-label">WhatsApp-Empfänger (international, z. B. 491701234567) <input id="waRecipientInput" inputmode="tel" placeholder="Nur nach Business-API-Einrichtung"></label>
+      <button class="primary-btn full" id="saveSettingsBtn" type="button">Einstellungen speichern</button>
+      <div class="divider"></div>
+      <h3>Datenschutz & Daten</h3><p class="micro-note">Chatverlauf, Aufgaben und Gedächtnis bleiben standardmäßig lokal in diesem Browser. Löschen Sie Browserdaten nur, wenn Sie die lokale Sicherung nicht mehr benötigen. Keine Zahlung und keine Veröffentlichung wird automatisch ausgelöst.</p>
+      <button class="danger-btn full" id="eraseLocalBtn" type="button">Alle lokalen JARVIS-Daten löschen</button>
     </div>
-  </section>
+  </dialog>
 
-  <section class="pane" id="pane-chat">
-    <div class="grid"><article class="card full"><h2><span class="ico">◉</span> Eigener J.A.R.V.I.S.-Chat</h2><div class="row" style="margin:8px 0"><label for="aiMode" style="font-size:12px;color:var(--muted)">KI-Betriebsmodus</label><select id="aiMode" aria-label="KI-Betriebsmodus"><option value="auto">Automatisch – JARVIS wählt</option><option value="openai">Nur ChatGPT / OpenAI</option><option value="gemini">Nur Google Gemini</option><option value="claude">Nur Anthropic Claude</option><option value="hybrid">Hybrid – alle drei + Zusammenführung (4 API-Aufrufe)</option><option value="compare">Vergleich – alle drei Antworten getrennt</option></select></div><div class="chatlog" id="chatlog"><div class="msg jarvis"><small>J.A.R.V.I.S. · NEURAL CORE</small>Drei echte KI-Anbieter bereit zur Verbindung. Verbinde den geschützten Cloudflare-Worker und wähle ChatGPT, Gemini, Claude oder Automatik.</div></div><div class="row" style="margin-top:9px"><input class="grow" id="chatInput" placeholder="Schreibe eine Aufgabe …"><button class="primary" id="sendChat">Senden</button></div><div class="row" style="margin-top:8px"><button id="voiceInput">🎙️ Spracheingabe</button><button id="speakLast">🔊 Antwort vorlesen</button><span class="tiny" id="voiceStatus">Browser-Sprachfunktionen, falls unterstützt</span></div></article>
-      <article class="card full"><h2>🧠 KI-Verbindungen · ChatGPT + Gemini + Claude</h2><p class="muted">Alle API-Schlüssel werden ausschließlich als Cloudflare-Worker-Secrets gespeichert. JARVIS erhält nur die Statusmeldung und niemals die Schlüssel selbst.</p><label for="aiEndpoint">Adresse des separaten Cloudflare-API-Workers</label><input id="aiEndpoint" type="url" inputmode="url" placeholder="https://dein-jarvis-api.workers.dev"><label for="backendAccessCode" style="display:block;margin-top:8px">JARVIS-Zugangscode (muss als Cloudflare-Secret JARVIS_ACCESS_CODE identisch hinterlegt sein)</label><input id="backendAccessCode" type="password" autocomplete="off" placeholder="Dein selbst gewählter Zugangscode"><div class="row" style="margin-top:8px"><button class="primary" id="saveAiEndpoint">Backend-Adresse & Zugang speichern</button><button id="testAiEndpoint">Verbindungen testen</button></div><p class="tiny" id="aiStatus" aria-live="polite">Backend nicht verbunden · lokale Funktionen bleiben verfügbar</p><div class="row" style="margin-top:10px"><div class="item" style="flex:1;min-width:220px"><strong>OpenAI / ChatGPT API</strong><span id="openaiStatus" class="tiny">Status noch nicht geprüft</span></div><div class="item" style="flex:1;min-width:220px"><strong>Google Gemini API</strong><span id="geminiStatus" class="tiny">Status noch nicht geprüft</span></div><div class="item" style="flex:1;min-width:220px"><strong>Anthropic Claude API</strong><span id="claudeStatus" class="tiny">Status noch nicht geprüft</span></div></div><p class="tiny">Hinweis: ChatGPT-Abo und OpenAI-API sind getrennt. OpenAI und Anthropic können kostenpflichtig sein; Gemini kann je nach Modell/Konto ein kostenloses Kontingent bieten. Hybrid ruft alle drei Modelle auf und nutzt zusätzlich OpenAI zur Zusammenführung.</p></article>
-      <article class="card full"><h2>ElevenLabs · J.A.R.V.I.S.-Stimme</h2><p class="muted">Der API-Schlüssel gehört ausschließlich als Cloudflare-Secret ELEVENLABS_API_KEY in den Backend-Worker. Er wird niemals im Browser gespeichert. Die Voice-ID ist keine geheime Zugangsinformation.</p><label for="elevenVoiceId">ElevenLabs Voice-ID (optional)</label><input id="elevenVoiceId" placeholder="Deine Voice-ID aus der ElevenLabs Voice Library"><div class="row" style="margin-top:8px"><button class="primary" id="saveEleven">Voice-ID speichern</button><button id="testEleven">Stimme testen</button></div><p class="tiny" id="elevenStatus">Noch nicht geprüft · Browser-Stimme bleibt als Rückfalloption verfügbar</p><label class="row" style="margin-top:8px;gap:8px"><input id="autoSpeak" type="checkbox" style="width:auto"> Antworten automatisch mit ElevenLabs vorlesen</label></article>
-    </div>
-  </section>
-
-  <section class="pane" id="pane-brain">
-    <div class="grid"><article class="card full"><h2><span class="ico">✧</span> Brain Core & Gedächtnis</h2><p class="muted">Das lokale Gedächtnis wird in diesem Browser gespeichert. Die eigentlichen Sprachmodelle ChatGPT und Gemini werden separat über den geschützten Cloudflare-Backend-Worker angesprochen. JARVIS trainiert kein eigenes Grundmodell.</p><textarea id="memoryInput" placeholder="Information, die J.A.R.V.I.S. lokal merken soll …"></textarea><div class="row" style="margin-top:8px"><button class="primary" id="saveMemory">Erinnerung speichern</button><button id="exportData">Daten exportieren</button><button id="importData">Daten importieren</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="list" id="memoryList" style="margin-top:12px"></div></article></div>
-  </section>
-
-  <section class="pane" id="pane-hands">
-    <div class="grid"><article class="card full"><h2><span class="ico">✋</span> Hands Engine – lokale Werkzeuge</h2><p class="muted">Werkzeuge arbeiten nur mit Dateien und Aktionen, die du im Browser auswählst oder ausdrücklich startest.</p><div class="row"><button id="pickFile">Datei auswählen</button><button id="makeNote">Textdatei erstellen</button><button id="downloadLog">Aktivitätsprotokoll exportieren</button></div><div id="fileResult" class="item" style="margin-top:10px">Noch keine Datei ausgewählt.</div><textarea id="noteText" placeholder="Inhalt der Textdatei …" style="margin-top:10px"></textarea><input id="noteName" value="jarvis-notiz.txt" style="margin-top:8px"></article>
-      <article class="card full"><h2>Kommunikation & Social Media</h2><p class="muted">Diese Werkzeugkacheln öffnen die jeweiligen offiziellen Dienste. Echte Kontosteuerung benötigt zusätzliche offizielle Schnittstellen und Freigaben.</p>
-        <div class="approw"><div class="appname"><span class="appicon">W</span><div>WhatsApp<div class="tiny">Persönliche App/Web; Business-API separat</div></div></div><button data-url="https://web.whatsapp.com/">Öffnen</button></div>
-        <div class="approw"><div class="appname"><span class="appicon">IG</span><div>Instagram<div class="tiny">Content-Planung; Veröffentlichung nur über erlaubte Schnittstellen</div></div></div><button data-url="https://www.instagram.com/">Öffnen</button></div>
-        <div class="approw"><div class="appname"><span class="appicon">TT</span><div>TikTok<div class="tiny">Ideen, Skripte und Video-Workflows</div></div></div><button data-url="https://www.tiktok.com/">Öffnen</button></div>
-        <div class="approw"><div class="appname"><span class="appicon">f</span><div>Facebook<div class="tiny">Seitenfunktionen abhängig von Meta-Berechtigungen</div></div></div><button data-url="https://www.facebook.com/">Öffnen</button></div>
-        <div class="row" style="margin-top:12px"><button data-prompt="Erstelle einen professionellen Instagram- und TikTok-Contentplan mit konkreten Ideen, Hooks und Veröffentlichungsentwürfen. Nichts veröffentlichen.">Social-Content planen</button><button data-prompt="Schreibe eine Antwort auf diese Nachricht, die ich anschließend selbst prüfen und versenden kann:">Antwort entwerfen</button></div>
-        <div class="notice blue" style="margin-top:12px">Keine privaten Nachrichten werden ausgelesen. Nachrichtenversand und Veröffentlichungen sind ohne eingerichtete offizielle API nicht verfügbar und benötigen immer deine Freigabe.</div>
-      </article>
-      <article class="card full"><h2>Gerätezugriff</h2><div class="notice">Eine iPhone-Web-App kann nicht frei andere Apps bedienen, Nachrichten auslesen oder beliebige Systemaktionen ausführen. iOS erlaubt nur bestimmte Browser- und Teilen-Funktionen. Für tiefere Integration wäre eine native iOS-App mit Apples Berechtigungsmodell nötig.</div></article></div>
-  </section>
-
-
-
-  <section class="pane" id="pane-company">
-    <div class="grid"><article class="card full"><h2><span class="ico">▤</span> Company – Firmenzentrale</h2><p class="muted">Lokale Entwurfsverwaltung für Projekte und Aufgaben.</p><input id="projectTitle" placeholder="Projekt- oder Kundenname"><textarea id="projectDesc" placeholder="Beschreibung / nächste Schritte" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="primary" id="addProject">Projekt lokal speichern</button></div><div class="list" id="projectList" style="margin-top:12px"></div></article></div>
-  </section>
-
-  <section class="pane" id="pane-finance">
-    <div class="grid"><article class="card full"><h2><span class="ico">€</span> Finanzen & Bankzentrale</h2><div class="row" style="margin:10px 0"><button data-url="https://www.vr.de/">VR Bank / Volksbanken</button><button data-url="https://www.sparkasse.de/">Sparkasse</button></div><div class="notice">Bankübersicht vorbereitet für VR Bank und Sparkasse. In dieser Version besteht noch keine Live-Bankverbindung; Kontostände und Umsätze werden nicht abgerufen. Überweisungen werden nur als Entwurf vorbereitet.</div><input id="payRecipient" placeholder="Empfänger" style="margin-top:10px"><input id="payAmount" type="number" min="0.01" step="0.01" placeholder="Betrag in EUR" style="margin-top:8px"><input id="payPurpose" placeholder="Verwendungszweck" style="margin-top:8px"><button class="primary" id="preparePayment" style="margin-top:8px">Zahlungsentwurf vorbereiten</button><div id="paymentReview" class="item" style="margin-top:10px">Noch kein Entwurf vorhanden.</div><button class="danger" id="confirmPayment" disabled style="margin-top:8px">Ich bestätige diesen Entwurf (keine Zahlung)</button><p class="tiny">Echte Überweisungen benötigen einen zugelassenen Open-Banking-Anbieter, die jeweilige Bankfreigabe und die starke Kundenauthentifizierung deiner Bank. Dieser Entwurf löst keine Zahlung aus.</p></article></div>
-  </section>
-
-  <section class="pane" id="pane-documents"><div class="grid"><article class="card full"><h2>Dokumentenzentrale</h2><p class="muted">Dateien werden nur nach deiner Auswahl lokal eingelesen. Der bestehende Datei-Werkzeugbereich kann Textdateien anzeigen; PDF-Analyse durch KI erfordert eine gesonderte Upload-Funktion, die in dieser Version noch nicht aktiviert ist.</p><button data-go="hands">Datei-Werkzeuge öffnen</button><button data-go="brain">Gedächtnis & Datenexport öffnen</button></article></div></section>
-  <section class="pane" id="pane-research"><div class="grid"><article class="card full"><h2>Recherche & Wissen</h2><p class="muted">Rechercheaufträge können an die verbundene KI übergeben werden. Ohne aktiviertes Websuchwerkzeug darf J.A.R.V.I.S. keine Live-Internetrecherche behaupten.</p><textarea id="researchPrompt" placeholder="Was soll recherchiert und anhand welcher Quellen geprüft werden?"></textarea><button class="primary" id="startResearch" style="margin-top:8px">Rechercheauftrag an Chat senden</button><div class="notice blue" style="margin-top:10px">Websuche mit echten Quellen ist in dieser Ausbaustufe noch nicht als Such-API verbunden.</div></article></div></section>
-  <section class="pane" id="pane-planning"><div class="grid"><article class="card full"><h2>Aufgaben & Planung</h2><p class="muted">Lokale Aufgabenliste auf diesem Gerät.</p><input id="taskTitle" placeholder="Neue Aufgabe"><div class="row" style="margin-top:8px"><input id="taskDue" type="date"><button class="primary" id="addTask">Aufgabe speichern</button></div><div id="taskList" class="list" style="margin-top:12px"></div></article></div></section>
-  <section class="pane" id="pane-settings"><div class="grid"><article class="card full"><h2>Persönliche Einstellungen</h2><label for="addressMode">Anrede</label><select id="addressMode"><option value="MASTER">MASTER</option><option value="Cevik">Cevik</option></select><button id="saveAddress" class="primary" style="margin-top:8px">Anrede speichern</button><p class="muted">Die Auswahl verändert nur die lokale Begrüßung und Anrede im Cockpit.</p></article></div></section>
-  <section class="pane" id="pane-security">
-    <div class="grid"><article class="card full"><h2><span class="ico">⬡</span> Security Center</h2><p class="muted">Standardmäßig minimale Berechtigungen. Die folgenden Schalter dokumentieren deine lokalen Präferenzen; sie erweitern nicht die iOS-Berechtigungen.</p><div class="list" id="permissions"></div><div class="notice" style="margin-top:12px">Zahlungen, Veröffentlichungen und das Senden von Nachrichten benötigen jeweils eine eigene Bestätigung. Keine dauerhafte Sammelfreigabe.</div><h2 style="margin-top:16px">Aktivitätsprotokoll</h2><div class="list" id="activityLog"></div><button id="clearLog" class="danger" style="margin-top:9px">Protokoll löschen</button></article></div>
-  </section>
-  <footer>MASTER J.A.R.V.I.S. AI · ULTIMATE · TRIPLE AI · NEURAL VOICE · Lokale Daten + geschütztes Backend</footer>
-</main>
-<script src="app.js"></script>
-</body></html>
+  <dialog id="memoryDialog" class="modal"><form method="dialog" class="modal-head"><div><div class="eyebrow">PERSÖNLICHER KONTEXT</div><h2>Gedächtnis verwalten</h2></div><button class="icon-btn" aria-label="Schließen">×</button></form><div class="modal-body"><p class="micro-note">Diese Einträge werden lokal auf diesem Gerät gespeichert und bei Chat-Anfragen als Kontext mitgesendet.</p><div id="memoryManageList"></div><button class="danger-btn full" id="eraseMemoryBtn" type="button">Gedächtnis vollständig löschen</button></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
+</body>
+</html>
