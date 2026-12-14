@@ -41,3 +41,15 @@
 
 ## Other account repositories
 The account inventory returned five repositories: `master-jarvis-ai.`, `J.A.R.V.I.S.-AI-Projekt`, `ECC`, `freellmapi`, and `wacrm`. They were not mass-renamed, moved, archived or deleted. Their ownership and purpose should be confirmed before reorganizing their contents.
+
+
+## Nachtrag: Bereinigung und Cloudflare-Abgleich (14.12.2026)
+
+- Sicherungszweig `backup/full-brain-9.0-pre-cleanup-2026-12-14` vor der Bereinigung erstellt.
+- Neun bytegenau identische Dateikopien auf dem Entwicklungszweig entfernt; abweichende OpenJarvis-Dateien erhalten.
+- `public/` angelegt und sechs für die bestehende PWA benötigte Dateien unverändert aus dem Root kopiert. Alle sechs Quell-/Kopie-Blobs stimmen überein.
+- `worker.test.js` auf den unveränderten Inhalt von `main` zurückgesetzt. Keine neuen Tests hinzugefügt und keine Tests ausgeführt.
+- README um den Hinweis ergänzt, dass GitHub-Quellstand 8.7.0 und Cloudflare-Produktion Version 99 nicht identisch sind.
+- Version 107 bleibt Kandidat und ist wegen der abweichenden Durable-Object-Export-Metadaten nicht freigegeben.
+- Keine Änderung an `main`, keine Cloudflare-Produktionsänderung und kein Deployment.
+- Vollständige Details: `docs/architecture/FULL_BRAIN_9.0.md` und `docs/architecture/GITHUB_REPOSITORY_MAP.md`.
