@@ -2,6 +2,14 @@
 
 Mobile-first J.A.R.V.I.S. PWA mit integrierter Gehirn-Kommandozentrale, strukturiertem Aufgabenplaner, Cloudflare-Worker-Backend und einheitlichem Multi-AI-Router.
 
+## Aktueller Abgleichsstatus (14.12.2026)
+
+**Wichtiger Hinweis:** Dieser GitHub-Quellstand beschreibt weiterhin die ältere Basis 8.7.0. Der produktive Cloudflare-Worker `endproduk-jarvis` läuft mit Version 99 von FULL BRAIN 9.0. Der GitHub-`worker.js` ist noch nicht identisch mit dem vollständigen Cloudflare-Produktionsquelltext. Dieser Branch ist deshalb eine Entwicklungs- und Abgleichsbasis, derzeit keine freigegebene Deploy-Quelle.
+
+Die verifizierte Bestandsaufnahme und Zielarchitektur stehen in [docs/architecture/FULL_BRAIN_9.0.md](docs/architecture/FULL_BRAIN_9.0.md). Die Übersicht aller GitHub-Repositories und des privaten J.A.R.V.I.S.-Spiegels steht in [docs/architecture/GITHUB_REPOSITORY_MAP.md](docs/architecture/GITHUB_REPOSITORY_MAP.md).
+
+Es wurden keine Produktionsänderungen oder Deployments durchgeführt. Es wurden keine neuen Tests hinzugefügt.
+
 ## Was diese Version tatsächlich enthält
 - Echte Browser-Integration über Cloudflare Browser Run mit der Worker-Bindung `BROWSER`. Die Browsersteuerung ist direkt in die Gehirn-Kommandozentrale eingebaut.
 - Authentifizierter Endpunkt `POST /api/brain/browser` für `open`, `inspect`, `click_link`, `fill` und `close`. Browser-Sitzungen können für mehrere kontrollierte Schritte wiederverwendet werden.
