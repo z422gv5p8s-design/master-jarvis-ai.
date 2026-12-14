@@ -32,8 +32,9 @@ Version 107 ist ein nicht veröffentlichter Kandidat. Sie enthält zusätzlich `
 - Die beiden Quellstände sind daher nicht synchron. Das GitHub-`worker.js` darf nicht als identischer Produktionsquelltext ausgegeben werden.
 - Ein direkter Export des kompletten Cloudflare-Moduls über den verfügbaren Connector war wegen dessen Antwortgrößenbegrenzung nicht vollständig möglich. Es wurde deshalb kein unvollständiger Code in GitHub geschrieben.
 - `README.md` beschreibt Version 8.7.0 und muss nach einem vollständigen Quellabgleich aktualisiert werden.
-- `wrangler.jsonc` nennt `master-jarvis-ai-multi`, zeigt auf `./public` (dieses Verzeichnis existiert im geprüften Branch nicht) und enthält nicht alle Bindings des produktiven Workers. Diese Konfiguration ist nicht deploybereit.
-- `app.js` liegt im Repository-Root; `public/app.js` existiert nicht.
+- `wrangler.jsonc` nennt weiterhin `master-jarvis-ai-multi` und enthält nicht alle Bindings des produktiven Workers. Die Konfiguration ist deshalb nicht deploybereit.
+- Das ursprünglich fehlende Verzeichnis `public/` wurde auf dem Entwicklungszweig angelegt. Darin liegen bytegenaue Kopien der sechs von `index.html` und `sw.js` benötigten Dateien: `index.html`, `app.js`, `styles.css`, `manifest.webmanifest`, `icon.svg` und `sw.js`. Die Root-Originale bleiben erhalten. Damit zeigt `assets.directory: ./public` nun auf ein vorhandenes Verzeichnis.
+- `app.js` liegt weiterhin zusätzlich im Repository-Root; die Root-Dateien wurden nicht verschoben.
 - Das vorhandene `package.json` wurde auf statische Syntaxprüfung von `worker.js` und `app.js` angepasst. Das vorhandene Testskript und vorhandene Testdateien stammen aus dem bestehenden Repository; es wurden keine neuen Tests hinzugefügt.
 
 ## Bereinigungsprotokoll
