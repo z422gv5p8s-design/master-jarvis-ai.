@@ -2,30 +2,36 @@
 
 Stand: 14.12.2026
 
-Diese Übersicht ordnet die fünf sichtbaren Repositories nach ihrem erkennbaren Inhalt ein. Es wurden keine Repositories gelöscht, umbenannt oder archiviert.
+Diese Übersicht ordnet die fünf aktuell sichtbaren Repositories ein. Die Einordnung basiert auf GitHub-Metadaten und den jeweils sichtbaren README-Dateien.
 
-| Repository | Sichtbarer Zweck | Behandlung |
-|---|---|---|
-| `master-jarvis-ai.` | J.A.R.V.I.S.-Quellstand plus umfangreiche OpenJarvis-Projektdateien | Hauptarbeitsrepository für FULL BRAIN 9.0; Bereinigung nur auf Entwicklungszweig |
-| `J.A.R.V.I.S.-AI-Projekt` | Privates Repository mit nahezu identischem Inhalt zum öffentlichen J.A.R.V.I.S.-Repository | Als private Referenzkopie erhalten; nicht automatisch überschreiben |
-| `ECC` | Agent-Harness-/Agenten-Entwicklungsprojekt | Eigenständiges Projekt; unverändert |
-| `freellmapi` | OpenAI-kompatibler Router für freie LLM-Anbieter | Eigenständiges Projekt; separat bewerten, nicht ungeprüft in Workers übernehmen |
-| `wacrm` | WhatsApp-CRM-Anwendung | Eigenständiges Projekt; unverändert |
+| Repository | Sichtbarkeit | Herkunft / Zweck | Behandlung |
+|---|---|---|---|
+| `master-jarvis-ai.` | öffentlich | Eigenständiges J.A.R.V.I.S.-Arbeitsrepository mit umfangreichen OpenJarvis-Quell- und Dokumentationsdateien | Hauptarbeitsrepository für FULL BRAIN 9.0; nur Entwicklungszweig bearbeiten |
+| `J.A.R.V.I.S.-AI-Projekt` | privat | Private J.A.R.V.I.S.-Referenzkopie | Unverändert erhalten; nicht automatisch überschreiben |
+| `ECC` | öffentlich | Fork von `affaan-m/ECC`; Agent-Harness und Entwicklungswerkzeuge | Eigenständiges Upstream-Projekt; nicht als J.A.R.V.I.S.-Modul behandeln |
+| `freellmapi` | öffentlich | Fork von `tashfeenahmed/freellmapi`; OpenAI-kompatibler Router für freie Modellanbieter | Eigenständiges Upstream-Projekt; Kompatibilität, Kosten und Betriebsanforderungen separat prüfen |
+| `wacrm` | öffentlich | Fork von `ArnasDon/wacrm`; WhatsApp-CRM-Anwendung | Eigenständiges Upstream-Projekt; nicht als J.A.R.V.I.S.-Modul behandeln |
 
-## Vergleich der beiden J.A.R.V.I.S.-Repositories
+## J.A.R.V.I.S.-Repository-Paar
 
-Die Hauptzweige von `master-jarvis-ai.` und `J.A.R.V.I.S.-AI-Projekt` enthalten 534 identische Datei-Blobs. Das öffentliche Repository enthält zusätzlich:
+Die Hauptzweige von `master-jarvis-ai.` und `J.A.R.V.I.S.-AI-Projekt` enthalten 534 gemeinsame Datei-Blobs mit identischem Inhalt. Das öffentliche Repository enthält zusätzlich:
 
 - `README_FRONTEND.txt`
 - `approved-neural-core.png`
 - `cloudflare-worker.js`
 
-Es gibt keine Datei-Blobs mit abweichendem Inhalt zwischen den 534 gemeinsamen Pfaden. Die private Kopie bleibt als eigenständige Sicherungs-/Referenzkopie bestehen, bis eindeutig entschieden ist, welches Repository künftig die maßgebliche Referenz sein soll.
+Die private Kopie bleibt eine eigenständige Referenz. Sie wird erst nach einem vollständigen Quellvergleich geändert.
+
+## Aktueller Arbeitsstand
+
+- Öffentlicher Arbeitszweig: `development/full-brain-9.0`
+- Sicherungszweig: `backup/full-brain-9.0-pre-cleanup-2026-12-14`
+- Der Entwicklungszweig ist 25 Commits vor `main`, 0 Commits dahinter.
+- `main` ist unverändert.
+- ECC, freellmapi und wacrm wurden nicht verändert.
+- Keine Inhalte wurden zwischen den fünf Repositories kopiert.
+- Es wurden keine Tests hinzugefügt oder ausgeführt.
 
 ## Sicherheits- und Aufräumregel
 
-Die drei übrigen Projekte ECC, freellmapi und wacrm sind keine erkennbaren J.A.R.V.I.S.-Module. Sie bleiben getrennt. Es wurden keine Inhalte daraus kopiert oder gelöscht und keine fremden Upstream-Projekte als eigene J.A.R.V.I.S.-Implementierung ausgegeben.
-
-## Nächster sinnvoller Schritt
-
-Die J.A.R.V.I.S.-Quellstände und die private Referenzkopie getrennt behandeln. Erst nach vollständigem Quellabgleich festlegen, ob die drei zusätzlichen Dateien aus dem öffentlichen Repository in die private Referenzkopie übernommen werden sollen oder ob das öffentliche Repository alleinige Entwicklungsbasis bleibt.
+ECC, freellmapi und wacrm sind Forks eigenständiger Upstream-Projekte. Änderungen an diesen Repositories können Upstream-Abweichungen erzeugen und werden deshalb nicht pauschal vorgenommen. J.A.R.V.I.S.-Änderungen bleiben auf dem Entwicklungszweig, bis Quellabgleich und Freigabe erfolgt sind.
