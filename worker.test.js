@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from '../worker.js';
+import worker from './worker.js';
 
 const call = (path, init = {}, env = {}) => worker.fetch(new Request(`https://jarvis.test${path}`, init), env, {});
 
